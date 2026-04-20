@@ -1,0 +1,61 @@
+{
+  "id": "crawl4ai",
+  "version": "0.2.1",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "baseUrl": {
+        "type": "string"
+      },
+      "transport": {
+        "type": "string",
+        "enum": [
+          "sse"
+        ]
+      },
+      "apiToken": {
+        "type": [
+          "string",
+          "object"
+        ]
+      },
+      "docker": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "image": {
+            "type": "string"
+          },
+          "containerName": {
+            "type": "string"
+          },
+          "hostPort": {
+            "type": "number"
+          },
+          "proxy": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "server": {
+                "type": "string"
+              },
+              "noProxy": {
+                "type": [
+                  "string",
+                  "array"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
